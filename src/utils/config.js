@@ -12,8 +12,12 @@ export const config = {
   },
   ai: {
     enabled: process.env.AI_ENABLED === 'true',
-    apiKey: process.env.OPENAI_API_KEY || '',
-    model: process.env.AI_MODEL || 'gpt-4'
+    apiKey: process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || '',
+    model: process.env.AI_MODEL || 'gemini-pro'
+  },
+  web: {
+    enabled: process.env.WEB_ENABLED !== 'false',
+    port: parseInt(process.env.WEB_PORT) || 3000
   },
   debug: process.env.DEBUG === 'true'
 };

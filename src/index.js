@@ -3,7 +3,8 @@ import { CommandHandler } from './modules/CommandHandler.js';
 import { MiningModule } from './modules/MiningModule.js';
 import { BuildModule } from './modules/BuildModule.js';
 import { TradeModule } from './modules/TradeModule.js';
-import { AICoordinator } from './ai/AICoordinator.js';
+import { GeminiAI } from './ai/GeminiAI.js';
+import { WebServer } from './web/WebServer.js';
 import { logger } from './utils/logger.js';
 import { config } from './utils/config.js';
 
@@ -42,17 +43,30 @@ async function main() {
     const miningModule = new MiningModule(botManager);
     const buildModule = new BuildModule(botManager);
     const tradeModule = new TradeModule(botManager);
-    const aiCoordinator = new AICoordinator(botManager);
+    const geminiAI = new GeminiAI(botManager);
 
     logger.success('Все модули загружены!');
     console.log('');
+
+    // Запускаем веб-сервер
+    let webServer = null;
+    if (config.web.enabled) {
+      webServer = new WebServer(botManager, config.web.port);
+      webServer.start();
+      console.log('');
+    }
+
     logger.info('🎮 Боты готовы к работе! Напишите "помощь" в чате Minecraft');
+    if (config.web.enabled) {
+      logger.info(`🌐 Откройте http://localhost:${config.web.port} для веб-управления`);
+    }
     console.log('');
 
     // Обработка выхода
     process.on('SIGINT', async () => {
       console.log('');
       logger.info('Получен сигнал завершения...');
+      if (webServer) webServer.stop();
       await botManager.disconnectAll();
       logger.success('Все боты отключены. До свидания!');
       process.exit(0);

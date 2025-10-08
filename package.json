@@ -21,11 +21,12 @@
   "dependencies": {
     "mineflayer": "^4.20.1",
     "mineflayer-pathfinder": "^2.4.4",
-    "mineflayer-collectblock": "^1.4.0",
-    "mineflayer-tool": "^1.2.0",
-    "prismarine-schematic": "^1.5.1",
     "vec3": "^0.1.8",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "@google/generative-ai": "^0.21.0",
+    "express": "^4.21.1",
+    "socket.io": "^4.8.1",
+    "cors": "^2.8.5"
   },
   "devDependencies": {},
   "engines": {

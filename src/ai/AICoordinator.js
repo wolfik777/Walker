@@ -1,3 +1,4 @@
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { logger } from '../utils/logger.js';
 import { config } from '../utils/config.js';
 
@@ -6,8 +7,10 @@ export class AICoordinator {
     this.botManager = botManager;
     this.enabled = config.ai.enabled;
     this.apiKey = config.ai.apiKey;
-    this.model = config.ai.model;
+    this.model = config.ai.model || 'gemini-pro';
     this.conversationHistory = [];
+    this.genAI = null;
+    this.chat = null;
 
     if (this.enabled && !this.apiKey) {
       logger.warn('AI включен, но API ключ не указан. AI функции недоступны.');
@@ -15,8 +18,22 @@ export class AICoordinator {
     }
 
     if (this.enabled) {
-      logger.success('AI координатор активирован');
-      this.setupAICommands();
+      try {
+        this.genAI = new GoogleGenerativeAI(this.apiKey);
+        const model = this.genAI.getGenerativeModel({ model: this.model });
+        this.chat = model.startChat({
+          history: [],
+          generationConfig: {
+            maxOutputTokens: 500,
+            temperature: 0.7,
+          },
+        });
+        logger.success('Gemini AI координатор активирован');
+        this.setupAICommands();
+      } catch (error) {
+        logger.error(`Ошибка инициализации Gemini AI: ${error.message}`);
+        this.enabled = false;
+      }
     }
   }
 
