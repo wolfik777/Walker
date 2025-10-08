@@ -1,4 +1,7 @@
-import { goals } from 'mineflayer-pathfinder';
+import pathfinder from 'mineflayer-pathfinder';
+const { goals } = pathfinder;
+import minecraftData from 'minecraft-data';
+import { Vec3 } from 'vec3';
 import { logger } from '../utils/logger.js';
 
 export class BuildModule {
@@ -112,7 +115,7 @@ export class BuildModule {
   }
 
   async _buildSimpleHouse(bot, startPos) {
-    const mcData = require('minecraft-data')(bot.bot.version);
+    const mcData = minecraftData(bot.bot.version);
     const blockType = mcData.blocksByName['cobblestone'] || mcData.blocksByName['oak_planks'];
     
     if (!blockType) {
@@ -165,7 +168,7 @@ export class BuildModule {
   }
 
   async _buildWall(bot, startPos, length, height) {
-    const mcData = require('minecraft-data')(bot.bot.version);
+    const mcData = minecraftData(bot.bot.version);
     const blockType = mcData.blocksByName['cobblestone'] || mcData.blocksByName['stone'];
 
     for (let x = 0; x < length; x++) {
@@ -176,7 +179,7 @@ export class BuildModule {
   }
 
   async _buildTower(bot, startPos, height) {
-    const mcData = require('minecraft-data')(bot.bot.version);
+    const mcData = minecraftData(bot.bot.version);
     const blockType = mcData.blocksByName['cobblestone'] || mcData.blocksByName['stone'];
 
     // Строим столб
@@ -215,7 +218,7 @@ export class BuildModule {
       const referenceBlock = bot.bot.blockAt(position.offset(0, -1, 0));
       
       if (referenceBlock && referenceBlock.name !== 'air') {
-        await bot.bot.placeBlock(referenceBlock, new (require('vec3'))(0, 1, 0));
+        await bot.bot.placeBlock(referenceBlock, new Vec3(0, 1, 0));
         logger.debug(`Поставлен блок на ${position}`, bot.name);
       }
 
@@ -234,3 +237,5 @@ export class BuildModule {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 }
+
+

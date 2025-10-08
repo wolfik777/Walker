@@ -1,4 +1,5 @@
-import { goals } from 'mineflayer-pathfinder';
+import pathfinder from 'mineflayer-pathfinder';
+const { goals } = pathfinder;
 import { logger } from '../utils/logger.js';
 
 export class CommandHandler {
@@ -20,16 +21,30 @@ export class CommandHandler {
   }
 
   setupChatListeners() {
+    let setupCount = 0;
+    
     this.botManager.getAllBots().forEach(bot => {
-      if (bot.bot) {
-        bot.bot.on('chat', (username, message) => {
-          // Игнорируем сообщения от ботов
-          if (this.botManager.getBot(username)) return;
-          
-          this.handleChatMessage(username, message);
-        });
+      const handler = (username, message) => {
+        // Игнорируем сообщения от ботов
+        if (this.botManager.getBot(username)) {
+          logger.debug(`Игнорируем сообщение от бота: ${username}`);
+          return;
+        }
+        
+        logger.info(`📨 [${username}]: ${message}`);
+        this.handleChatMessage(username, message);
+      };
+      
+      if (bot.setChatHandler(handler)) {
+        setupCount++;
       }
     });
+    
+    logger.success(`✅ Чат-обработчики установлены для ${setupCount} ботов`);
+    
+    if (setupCount === 0) {
+      logger.warn('⚠️ Не удалось установить чат-обработчики. Подождите подключения ботов.');
+    }
   }
 
   handleChatMessage(username, message) {
@@ -57,7 +72,12 @@ export class CommandHandler {
       '• стоп - остановить всех ботов',
       '• копай [дерево/камень/уголь/железо] - добывать ресурсы',
       '• строй [дом/стену/башню] - строительство',
-      '• передай [бот] [предмет] - обмен предметами'
+      '• передай [бот] [предмет] - обмен предметами',
+      '• крафт [предмет] - скрафтить предмет',
+      '• крафт доски - сделать доски из брёвен',
+      '• крафт палки - сделать палки из досок',
+      '• крафт верстак - сделать верстак',
+      '• крафт деревянная кирка - сделать инструмент'
     ];
 
     for (const cmd of commands) {
@@ -147,3 +167,5 @@ export class CommandHandler {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 }
+
+

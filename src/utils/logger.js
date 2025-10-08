@@ -15,7 +15,7 @@ const colors = {
 
 class Logger {
   constructor() {
-    this.debug = config.debug;
+    this.debugMode = config.debug;
   }
 
   _formatTime() {
@@ -46,7 +46,7 @@ class Logger {
   }
 
   debug(message, botName = null) {
-    if (this.debug) {
+    if (this.debugMode) {
       this._log('DEBUG', colors.magenta, message, botName);
     }
   }
@@ -57,3 +57,5 @@ class Logger {
 }
 
 export const logger = new Logger();
+
+

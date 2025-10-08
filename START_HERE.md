@@ -193,3 +193,5 @@ npm install
 **Вопросы?** Создайте Issue на GitHub: https://github.com/wolfik777/Walker/issues
 
 **Удачи!** 🚀🤖
+
+

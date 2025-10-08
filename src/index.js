@@ -3,6 +3,7 @@ import { CommandHandler } from './modules/CommandHandler.js';
 import { MiningModule } from './modules/MiningModule.js';
 import { BuildModule } from './modules/BuildModule.js';
 import { TradeModule } from './modules/TradeModule.js';
+import { CraftingModule } from './modules/CraftingModule.js';
 import { GeminiAI } from './ai/GeminiAI.js';
 import { WebServer } from './web/WebServer.js';
 import { logger } from './utils/logger.js';
@@ -34,7 +35,7 @@ async function main() {
     await botManager.createBots();
 
     // Небольшая задержка для стабилизации
-    await delay(2000);
+    await delay(3000);
 
     // Инициализируем модули
     logger.info('Загрузка модулей...');

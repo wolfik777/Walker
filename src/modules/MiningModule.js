@@ -1,4 +1,6 @@
-import { goals } from 'mineflayer-pathfinder';
+import pathfinder from 'mineflayer-pathfinder';
+const { goals } = pathfinder;
+import minecraftData from 'minecraft-data';
 import { logger } from '../utils/logger.js';
 
 export class MiningModule {
@@ -109,7 +111,7 @@ export class MiningModule {
   }
 
   async _mineBlock(bot, blockNames, count) {
-    const mcData = require('minecraft-data')(bot.bot.version);
+    const mcData = minecraftData(bot.bot.version);
     let mined = 0;
 
     while (mined < count) {
@@ -155,3 +157,5 @@ export class MiningModule {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 }
+
+

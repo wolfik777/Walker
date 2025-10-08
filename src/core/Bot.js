@@ -1,5 +1,6 @@
 import mineflayer from 'mineflayer';
 import { pathfinder, Movements } from 'mineflayer-pathfinder';
+import minecraftData from 'minecraft-data';
 import { logger } from '../utils/logger.js';
 import { config } from '../utils/config.js';
 
@@ -33,7 +34,7 @@ export class Bot {
         this.ready = true;
 
         // Настройка pathfinder
-        const mcData = require('minecraft-data')(this.bot.version);
+        const mcData = minecraftData(this.bot.version);
         const defaultMove = new Movements(this.bot, mcData);
         this.bot.pathfinder.setMovements(defaultMove);
 
@@ -139,4 +140,15 @@ export class Bot {
     }
     return false;
   }
+
+  setChatHandler(handler) {
+    if (this.bot && this.ready) {
+      this.bot.on('chat', handler);
+      logger.debug(`Обработчик чата установлен для ${this.name}`);
+      return true;
+    }
+    return false;
+  }
 }
+
+

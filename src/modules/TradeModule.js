@@ -1,4 +1,5 @@
-import { goals } from 'mineflayer-pathfinder';
+import pathfinder from 'mineflayer-pathfinder';
+const { goals } = pathfinder;
 import { logger } from '../utils/logger.js';
 
 export class TradeModule {
@@ -109,3 +110,5 @@ export class TradeModule {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 }
+
+
