@@ -44,6 +44,7 @@ async function main() {
     const miningModule = new MiningModule(botManager);
     const buildModule = new BuildModule(botManager);
     const tradeModule = new TradeModule(botManager);
+    const craftingModule = new CraftingModule(botManager);
     const geminiAI = new GeminiAI(botManager);
 
     logger.success('Все модули загружены!');
